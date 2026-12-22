@@ -1,4 +1,4 @@
-# Lens
+# [Lens](https://mablr.github.io/lens/)
 
 See who can sign for a [Tempo account](https://tempo.com/docs/concepts/accounts), what each access key can spend, and how that changed over time.
 
