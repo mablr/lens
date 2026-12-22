@@ -1,15 +1,24 @@
 # Lens
 
-Read-only browser inspector for public Tempo accounts. Run `npm ci`, `npm test`, `npm run build`, then `npm run preview` with Node 24 or newer. For development use `npm run dev`.
+See who can sign for a [Tempo account](https://tempo.com/docs/concepts/accounts), what each access key can spend, and how that changed over time.
 
-Choose Mainnet or Moderato and paste a **public address** or transaction hash. A hash selects the sender at the end of the transaction’s block. Lens never asks you to sign in or sign a transaction. Never paste private keys, recovery phrases or session tokens.
+![Lens showing a WebAuthn owner and a scoped access key with 100 USDC.e remaining, even though the wallet balance is zero](docs/overview.png)
 
-The network counter checks the head every two seconds while visible. Overview refreshes the account snapshot every 30 seconds unless pinned or the block menu is open. Other tabs keep a consistent snapshot until you refresh. Use the block menu to pin, jump or step through blocks. Share copies a link to the displayed snapshot.
+Choose **Mainnet** or **Moderato** and paste a public address or transaction hash. A hash opens the sender’s account at the end of that block. Step through blocks or share a pinned snapshot.
 
-The browser queries the selected network's public RPC directly. Lookups appear in your browser's URL fragment, history and copied links. Verified means a recovered owner configuration matched the onchain commitment, not that a user or wallet is trusted. A signer address alone does not reveal its signature algorithm.
+## Run locally
 
-Discovery starts with the last 100,000 blocks ending at the selected block. Lens also searches older state for the current owner configuration. The initial map reads up to 16 recently observed keys, reverse lookup checks up to 12 parent grants, and Permissions can scan earlier authorizations or check a known key at the snapshot. Manually discovered keys stay in that tab. Results are partial, especially for old or high-volume accounts. Unsubmitted grants and vouchers, app names and device identities aren't public.
+Requires Node.js 24 or newer.
 
-Lens uses `@tempoxyz/ds` with Zyzz, Inter and JetBrains Mono. See the [Tempo account documentation](https://tempo.com/docs/concepts/accounts) for the protocol model.
+```sh
+npm ci
+npm run dev
+```
 
-Lens is independent and is not endorsed by Tempo. The accuracy of the information shown is not guaranteed.
+## Reading a snapshot
+
+- **Read-only.** Lens queries public RPCs directly. Lookups appear in browser history and shared links. Never paste a private key.
+- **Verified** means the owner configuration matches its onchain commitment. It says nothing about the account’s trustworthiness.
+- **Discovery is partial.** Lens starts with 100,000 blocks and up to 16 recent keys. Use **Permissions** to scan earlier grants or check a specific key.
+
+_Tempo does not endorse Lens. Lens does not guarantee the accuracy of the information shown._
