@@ -184,6 +184,7 @@ function App() {
                 className="brand"
                 aria-label="Lens home"
               >
+                <img src={`${import.meta.env.BASE_URL}iris.svg`} width="30" height="30" alt="" />
                 LENS
               </a>
               {searchForm}
@@ -211,18 +212,7 @@ function App() {
       <main className="wrap">
         {!input ? (
           <section className="landing">
-            <svg
-              aria-hidden="true"
-              viewBox="-80 -65 160 130"
-              className="optics"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.85"
-            >
-              {Array.from({ length: 36 }, (_, i) => (
-                <ellipse key={i} rx="59" ry="24" transform={`rotate(${i * 5})`} />
-              ))}
-            </svg>
+            <img src={`${import.meta.env.BASE_URL}iris.svg`} className="optics" width="96" height="96" alt="" />
             <h1>LENS</h1>
             <p>Explore signers, permissions and balances on Tempo.</p>
             {searchForm}

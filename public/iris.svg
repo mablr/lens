@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -62 124 124" fill="none">
+  <circle r="61" fill="white"/>
+  <g stroke="#17191c" stroke-width="0.85">
+    <g id="quarter">
+      <g id="fan">
+        <ellipse rx="59" ry="24"/>
+        <ellipse rx="59" ry="24" transform="rotate(5)"/>
+        <ellipse rx="59" ry="24" transform="rotate(10)"/>
+      </g>
+      <use href="#fan" transform="rotate(15)"/>
+      <use href="#fan" transform="rotate(30)"/>
+    </g>
+    <use href="#quarter" transform="rotate(45)"/>
+    <use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(135)"/>
+  </g>
+</svg>
